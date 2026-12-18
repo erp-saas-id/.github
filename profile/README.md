@@ -1,28 +1,27 @@
 # ERP SaaS ID
 
-Multi-tenant ERP SaaS untuk pasar Indonesia — manajemen inventaris, otomasi akuntansi, dan RBAC dalam satu platform.
+Platform ERP multi-tenant berbasis Software-as-a-Service (SaaS) yang mencakup manajemen pengguna dan hak akses granular, inventaris multi-gudang, serta pencatatan penjualan dengan buku besar double-entry.
 
-## Arsitektur
+## Arsitektur Inti
 
-- **Multi-Tenancy**: Shared Database, Shared Table dengan `tenant_id` + PostgreSQL Row-Level Security.
-- **Backend**: NestJS (TypeScript), Prisma, PostgreSQL, Redis.
-- **Frontend**: Next.js (App Router, TypeScript), Tailwind CSS, Shadcn/ui, Zustand.
-- **Auth**: JWT via HTTP-Only Cookie, refresh token di Redis.
-- Resolusi tenant melalui subdomain (`{tenant-slug}.domain.com`).
+- Isolasi multi-tenant memakai strategi shared database dan shared table dengan kolom `tenant_id`, dijaga oleh kebijakan `FORCE ROW LEVEL SECURITY` pada PostgreSQL 16 serta resolusi tenant berbasis subdomain (`{tenant-slug}.domain.com`).
+- Layanan backend dibangun dengan Rust (`axum`, `tower`, `sqlx`), menggunakan `Argon2id`, Access JWT via HTTP-Only Cookie atau header `Authorization: Bearer`, opaque refresh token terotasi di Redis 8, dan 38 izin atomik granular.
+- Rencana frontend memakai Next.js (App Router, TypeScript), Tailwind CSS, Shadcn/ui, dan Zustand.
 
-## Modul
+## Cakupan Modul
 
-- Manajemen Tenant & Autentikasi (RBAC berbasis Role-Permission).
-- Inventaris & Multi-Warehouse dengan mutasi stok atomik.
-- Penjualan & otomasi jurnal akuntansi (double-entry ledger, synchronous).
+- Manajemen tenant, autentikasi, peran, dan 38 izin atomik dengan cache otorisasi di Redis.
+- Manajemen produk (SKU), multi-gudang, pemantauan stok minimum, dan mutasi stok atomik dengan penguncian baris deterministik.
+- Chart of Accounts, pembuatan invoice penjualan dengan jurnal double-entry synchronous, pembatalan invoice, laporan neraca saldo, serta audit log per tenant.
 
-## Repositori
+## Daftar Repositori
 
-| Repo | Deskripsi |
-|---|---|
-| [`.github`](https://github.com/erp-saas-id/.github) | Profil organisasi dan konfigurasi global (repo ini) |
-| [`backend`](https://github.com/erp-saas-id/backend) | NestJS API Service |
-| [`frontend`](https://github.com/erp-saas-id/frontend) | Next.js Client App |
+| Repositori | Deskripsi |
+| :--- | :--- |
+| [`workspace`](https://github.com/erp-saas-id/workspace) | Orkestrator multi-repo, konfigurasi Docker Compose lokal, dan panduan port |
+| [`backend`](https://github.com/erp-saas-id/backend) | Layanan REST API Rust (`axum`, `sqlx`, PostgreSQL RLS, Redis) |
+| [`frontend`](https://github.com/erp-saas-id/frontend) | Aplikasi client Next.js (App Router, TypeScript) |
+| [`.github`](https://github.com/erp-saas-id/.github) | Profil publik organisasi |
 
 > [!NOTE]
-> Seluruh dokumen utama proyek (PRD, API Contract, dan aturan agent development) disimpan secara lokal pada direktori root workspace proyek dan tidak dilacak di dalam repositori publik ini.
+> Dokumentasi kebutuhan produk, kontrak endpoint `/api/v1`, serta diagram relasi basis data berada pada repositori `backend`.

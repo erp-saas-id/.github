@@ -6,7 +6,7 @@ Platform ERP multi-tenant berbasis Software-as-a-Service (SaaS) yang mencakup ma
 
 - Isolasi multi-tenant memakai strategi shared database dan shared table dengan kolom `tenant_id`, dijaga oleh kebijakan `FORCE ROW LEVEL SECURITY` pada PostgreSQL 16 serta resolusi tenant berbasis subdomain (`{tenant-slug}.domain.com`).
 - Layanan backend dibangun dengan Rust (`axum`, `tower`, `sqlx`), menggunakan `Argon2id`, Access JWT via HTTP-Only Cookie atau header `Authorization: Bearer`, opaque refresh token terotasi di Redis 8, dan 38 izin atomik granular.
-- Rencana frontend memakai Next.js (App Router, TypeScript), Tailwind CSS, Shadcn/ui, dan Zustand.
+- Layanan frontend dibangun dengan Next.js App Router (React 19, TypeScript), Bun, Tailwind CSS, Shadcn/ui, TanStack Query, dan Zustand melalui lapisan perantara satu origin menuju backend.
 
 ## Cakupan Modul
 
@@ -24,4 +24,4 @@ Platform ERP multi-tenant berbasis Software-as-a-Service (SaaS) yang mencakup ma
 | [`.github`](https://github.com/erp-saas-id/.github) | Profil publik organisasi |
 
 > [!NOTE]
-> Dokumentasi kebutuhan produk, kontrak endpoint `/api/v1`, serta diagram relasi basis data berada pada repositori `backend`.
+> Dokumentasi kebutuhan produk dan arsitektur tersedia di repositori `backend` serta `frontend`, sedangkan kontrak endpoint `/api/v1` dan diagram relasi basis data berada pada repositori `backend`.
